@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# 1. Block unresolved merge conflict markers in staged files
+if git diff --cached --diff-filter=ACM -G '^(<<<<<<<|=======|>>>>>>>)' --name-only | grep -q .; then
+    echo "ERROR: Unresolved merge conflict markers found in staged files:"
+    git diff --cached --diff-filter=ACM -G '^(<<<<<<<|=======|>>>>>>>)' --name-only
+    exit 1
+fi
+
+# 2. Run Java Spotless lint check if any .java files are staged
+if git diff --cached --diff-filter=ACM --name-only | grep -q '\.java$'; then
+    if [ -x "./mvnw" ]; then
+        echo "Running Spotless Java lint check..."
+        ./mvnw --batch-mode -q spotless:check
+    fi
+fi

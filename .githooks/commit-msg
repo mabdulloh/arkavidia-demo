@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$COMMIT_MSG_FILE")
+
+# Allow auto-generated Git merge commits
+if echo "$FIRST_LINE" | grep -Eq '^Merge '; then
+    exit 0
+fi
+
+PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-zA-Z0-9._-]+\))?(!)?: .+'
+
+if ! echo "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+    echo "ERROR: Commit message does not follow Conventional Commits."
+    echo "  Expected: <type>(optional-scope): <description>"
+    echo "  Example : feat(auth): add campus email registration endpoint"
+    echo "  Received: $FIRST_LINE"
+    exit 1
+fi
