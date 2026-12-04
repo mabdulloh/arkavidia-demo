@@ -1,6 +1,8 @@
 package io.github.mabdulloh.arkavidia.controller;
 
+import io.github.mabdulloh.arkavidia.dto.AuthRes;
 import io.github.mabdulloh.arkavidia.dto.RegisterReq;
+import io.github.mabdulloh.arkavidia.dto.SignupReq;
 import io.github.mabdulloh.arkavidia.dto.UserRes;
 import io.github.mabdulloh.arkavidia.service.AuthService;
 import jakarta.validation.Valid;
@@ -27,5 +29,10 @@ public class AuthController {
     @PostMapping("/api/v1/register")
     public ResponseEntity<UserRes> register(@Valid @RequestBody RegisterReq req) {
         return ResponseEntity.status(201).body(authService.registerCampus(req));
+    }
+
+    @PostMapping("/api/v1/auth/signup")
+    public ResponseEntity<AuthRes> signup(@Valid @RequestBody SignupReq req) {
+        return ResponseEntity.ok(authService.createAccount(req));
     }
 }
