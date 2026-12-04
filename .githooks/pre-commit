@@ -13,5 +13,8 @@ if git diff --cached --diff-filter=ACM --name-only | grep -q '\.java$'; then
     if [ -x "./mvnw" ]; then
         echo "Running Spotless Java lint check..."
         ./mvnw --batch-mode -q spotless:check
+
+        echo "Running unit & integration test..."
+        ./mvnw test
     fi
 fi
